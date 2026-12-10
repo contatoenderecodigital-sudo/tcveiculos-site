@@ -362,11 +362,20 @@ export function Footer({ go }) {
       <div className="tc-footer-base">
         <span>© {new Date().getFullYear()} TC Veículos</span>
         <div className="tc-footer-credits">
-          <a href="https://www.instagram.com/endereco.digital/" target="_blank" rel="noreferrer">
-            Desenvolvido por: @endereco.digital
+          <a className="tc-footer-ed" href="https://www.instagram.com/endereco.digital/" target="_blank" rel="noreferrer">
+            <span className="tc-footer-label">Desenvolvido por</span>
+            <img src="/endereco-digital.webp" alt="Endereço Digital" width="92" height="26" />
+            <span className="tc-footer-handle">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @endereco.digital
+            </span>
           </a>
           <a className="tc-footer-sr" href="https://suarevenda.com" target="_blank" rel="noreferrer">
-            Sistema <img src="/sua-revenda.svg" alt="Sua Revenda" width="104" height="30" />
+            <img src="/sua-revenda.svg" alt="Sua Revenda" width="104" height="30" />
           </a>
         </div>
       </div>
