@@ -1342,7 +1342,10 @@ td {
     height: 35px;
   }
   .tc-car-image {
-    aspect-ratio: 1.35;
+    aspect-ratio: 16 / 9;
+  }
+  .tc-car-image > img {
+    object-position: center;
   }
   .tc-car-info {
     padding: 18px 20px 21px;
@@ -1969,7 +1972,8 @@ td {
     gap: 25px;
   }
   .tc-product-photo {
-    height: 335px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .tc-photo-selector {
     gap: 8px;
@@ -3467,5 +3471,30 @@ button.tc-source-link {
   .tc-product-name .tc-brand-logo {
     max-width: 72px;
     height: 36px;
+  }
+}
+
+/* Credito da Sua Revenda no rodape */
+.tc-footer-credits {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.tc-site-footer .tc-footer-credits > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.tc-footer-sr img {
+  height: 22px;
+  width: auto;
+}
+@media (max-width: 600px) {
+  .tc-footer-credits {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
 }
