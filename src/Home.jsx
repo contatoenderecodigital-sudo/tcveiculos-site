@@ -32,9 +32,9 @@ const FacebookIcon = ({ size = 24 }) => (
 );
 
 const CATEGORIAS = [
-  { name: "SUVs", value: "SUV", art: "/assets/tc-compass-plate-corrected.svg", copy: "Espaço para novos caminhos." },
-  { name: "Sedãs", value: "Sedã", art: "/assets/tc-corolla-plate-corrected.svg", copy: "Conforto em cada quilômetro." },
-  { name: "Hatches", value: "Hatch", art: "/assets/tc-fox-plate-corrected.svg", copy: "Feitos para o seu dia a dia." },
+  { name: "SUVs", value: "SUV", art: "/assets/tc-compass-placa.webp", copy: "Espaço para novos caminhos." },
+  { name: "Sedãs", value: "Sedã", art: "/assets/tc-corolla-placa.webp", copy: "Conforto em cada quilômetro." },
+  { name: "Hatches", value: "Hatch", art: "/assets/tc-fox-placa.webp", copy: "Feitos para o seu dia a dia." },
   { name: "Motos", value: "Moto", art: "/assets/tc-motos-category.png", copy: "Consulte as opções com a TC." },
 ];
 
@@ -54,9 +54,9 @@ export default function Home({ estoque, saved, toggleSave }) {
         <main>
           <section className="tc-hero">
             <picture>
-              <source media="(max-width:700px)" srcSet="/assets/tc-hero-mobile-corrected.svg" />
+              <source media="(max-width:700px)" srcSet="/assets/tc-hero-mobile-placa.webp" />
               <img
-                src="/assets/tc-hero-desktop-corrected.svg"
+                src="/assets/tc-hero-desktop-placa.webp"
                 alt="Jeep Compass com placa da TC em imagem de campanha"
                 fetchPriority="high"
               />
