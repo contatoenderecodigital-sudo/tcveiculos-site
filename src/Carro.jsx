@@ -294,7 +294,7 @@ export default function Carro({ id, estoque, saved, toggleSave }) {
     ["Modelo", n.model],
     ["Versão", n.version],
     ["Fabricação / modelo", n.manufactureYear && n.manufactureYear !== n.year ? `${n.manufactureYear} / ${n.year}` : n.year],
-    ["Quilometragem", n.mileage != null ? n.mileage.toLocaleString("pt-BR") + " km" : NI],
+    ["Quilometragem", n.mileage != null ? n.mileage.toLocaleString("pt-BR") + " km" : "Consulte a loja"],
     ["Câmbio", n.gear],
     ["Combustível", n.fuel],
     ["Cor", n.color],

@@ -76,3 +76,8 @@ test("mock local é válido", () => {
   assert.equal(r.length, 6);
   assert.ok(r.every((c) => c.brand && c.model && c.photos.length));
 });
+
+test("km 0 vindo do painel vira nao informado", () => {
+  assert.equal(normalizar({ id: "x", marca: "Toyota", modelo: "Hilux", anoModelo: 2015, km: 0, preco: 100 }).mileage, null);
+  assert.equal(normalizar({ id: "y", marca: "Toyota", modelo: "Hilux", anoModelo: 2015, km: 87400, preco: 100 }).mileage, 87400);
+});

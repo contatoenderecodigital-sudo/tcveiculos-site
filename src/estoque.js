@@ -96,7 +96,8 @@ export function normalizar(raw) {
     version: String(texto(pick(raw, "versao", "versão", "version"))).trim(),
     manufactureYear: fab,
     year: anoB ?? anoA ?? fab,
-    mileage: numero(pick(raw, "km", "quilometragem", "kilometragem", "mileage")),
+    // km 0 vem do painel quando a loja nao informou: em carro usado vira "nao informado", nunca "0 km".
+    mileage: numero(pick(raw, "km", "quilometragem", "kilometragem", "mileage")) || null,
     gear: String(texto(pick(raw, "cambio", "câmbio", "transmissao", "gear"))).trim(),
     fuel: String(texto(pick(raw, "combustivel", "combustível", "fuel"))).trim(),
     color: String(texto(pick(raw, "cor", "color"))).trim(),
