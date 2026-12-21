@@ -14,7 +14,9 @@ function Galeria({ car }) {
   const ir = (n) => setI(([a]) => [(n + fotos.length) % fotos.length, n > a ? 1 : -1]);
 
   useEffect(() => {
-    trilho.current?.children[i]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    // So na horizontal: scrollIntoView tambem rolava a pagina e escondia o topo no celular.
+    const t = trilho.current, el = t?.children[i];
+    if (t && el) t.scrollTo({ left: t.scrollLeft + el.getBoundingClientRect().left - t.getBoundingClientRect().left - (t.clientWidth - el.clientWidth) / 2, behavior: "smooth" });
   }, [i]);
 
   if (!fotos.length)
@@ -90,25 +92,16 @@ function Galeria({ car }) {
   );
 }
 
-function parcela(valor, entrada, meses, taxa) {
-  const r = valor - entrada;
-  if (!Number.isFinite(r) || valor <= 0 || entrada < 0 || r <= 0 || !Number.isInteger(meses) || meses < 1 || meses > 120 || !Number.isFinite(taxa) || taxa < 0 || taxa > 10)
-    return null;
-  const i = taxa / 100;
-  const p = i === 0 ? r / meses : (r * i) / (1 - Math.pow(1 + i, -meses));
-  return { principal: r, payment: p, total: p * meses + entrada, interest: p * meses - r };
-}
-
 function Financiamento({ car: n, falar }) {
   const [valor, setValor] = useState(n.price || "");
   const [entrada, setEntrada] = useState(n.price ? Math.round(n.price * 0.3) : "");
   const [meses, setMeses] = useState(48);
-  const [taxa, setTaxa] = useState("");
-  const v = taxa !== "" && entrada !== "" ? parcela(Number(valor), Number(entrada), Number(meses), Number(taxa)) : null;
+  const financiado = Number(valor) - Number(entrada);
+  const ok = Number(valor) > 0 && entrada !== "" && financiado > 0;
   return (
     <section data-section="Financiamento" className="tc-product-section tc-financing">
       <h2>Simule o financiamento</h2>
-      <p>Escolha a entrada e o prazo para estimar as parcelas.</p>
+      <p>Escolha a entrada e o prazo. A TC faz a simulação com as taxas dos bancos e te responde no WhatsApp.</p>
       <div className="finance-fields">
         <label>
           Valor do veículo (R$)
@@ -128,49 +121,29 @@ function Financiamento({ car: n, falar }) {
             ))}
           </select>
         </label>
-        <label>
-          Taxa de juros mensal (%)
-          <input type="number" min="0" max="10" step="0.01" value={taxa} onChange={(e) => setTaxa(e.target.value)} placeholder="Informe a taxa para simular" />
-        </label>
       </div>
-      {v ? (
+      {ok ? (
         <div className="finance-result" aria-live="polite">
           <div>
-            <span>{meses} parcelas estimadas de</span>
-            <strong>{brl(v.payment)}</strong>
+            <span>Valor a financiar em {meses} meses</span>
+            <strong>{brl(financiado)}</strong>
           </div>
-          <dl>
-            <div>
-              <dt>Valor financiado</dt>
-              <dd>{brl(v.principal)}</dd>
-            </div>
-            <div>
-              <dt>Juros no período</dt>
-              <dd>{brl(v.interest)}</dd>
-            </div>
-            <div>
-              <dt>Total com entrada</dt>
-              <dd>{brl(v.total)}</dd>
-            </div>
-          </dl>
           <a
-            href={falar(`Quero consultar financiamento. Simulei valor de ${brl(Number(valor))}, entrada de ${brl(Number(entrada))} e prazo de ${meses} meses. Quais são as condições reais e o CET?`)}
+            href={falar(`Quero simular o financiamento: valor de ${brl(Number(valor))}, entrada de ${brl(Number(entrada))} e prazo de ${meses} meses. Quanto fica a parcela?`)}
             target="_blank"
             rel="noreferrer"
           >
-            Consultar condições com a TC
+            Receber a simulação no WhatsApp
           </a>
         </div>
       ) : (
         <p className="finance-hint">
           {valor && entrada !== "" && Number(entrada) >= Number(valor)
             ? "A entrada deve ser menor que o valor do veículo."
-            : "Preencha o valor, a entrada e a taxa mensal para ver a estimativa."}
+            : "Preencha o valor e a entrada para simular."}
         </p>
       )}
-      <small>
-        Simulação matemática com parcelas fixas (Tabela Price). A taxa é informada por você. Não inclui IOF, tarifas, seguros ou outros custos e não representa o CET. Condições reais dependem da instituição financeira, análise de crédito e disponibilidade do veículo.
-      </small>
+      <small>As parcelas dependem da análise de crédito e das condições do banco.</small>
     </section>
   );
 }
@@ -350,6 +323,7 @@ export default function Carro({ id, estoque, saved, toggleSave }) {
               {n.version && <p className="tc-product-version">{n.version}</p>}
             </div>
           </div>
+          <p className="tc-product-price-top">{n.price ? brl(n.price) : "Valor sob consulta"}</p>
           <dl className="tc-product-facts">
             {[
               ["Ano", n.manufactureYear && n.manufactureYear !== n.year ? `${n.manufactureYear}/${n.year}` : n.year],

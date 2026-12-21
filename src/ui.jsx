@@ -187,6 +187,15 @@ const MARCAS = {
   vw: "volkswagen.svg",
   ford: "ford.svg",
   fiat: "fiat-3-logo-svgrepo-com.svg",
+  chevrolet: "chevrolet.png",
+  gm: "chevrolet.png",
+  hyundai: "hyundai.png",
+  honda: "honda.png",
+  audi: "audi.png",
+  "mercedes-benz": "mercedes.png",
+  mercedes: "mercedes.png",
+  nissan: "nissan.png",
+  renault: "renault.png",
 };
 export function BrandLogo({ brand }) {
   const arquivo = MARCAS[String(brand ?? "").trim().toLowerCase()];
