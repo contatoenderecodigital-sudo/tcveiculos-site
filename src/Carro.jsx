@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Heart, MapPin, Share2 } from "lucide-react";
 import { buscarCarro } from "./estoque.js";
 import { Action, BrandLogo, CarCard, Link, MAPS, META_PADRAO, WhatsIcon, brl, nomeCarro, setMeta, wa } from "./ui.jsx";
 
@@ -239,14 +239,21 @@ export default function Carro({ id, estoque, saved, toggleSave }) {
   const header = (
     <header className="tc-product-header">
       <Link className="tc-back" href="/estoque">
-        Voltar aos veículos
+        <ArrowLeft size={18} aria-hidden="true" />
+        <span>
+          Voltar<span className="tc-so-pc"> aos veículos</span>
+        </span>
       </Link>
       <Link href="/" aria-label="TC Veículos, início">
         <img src="/assets/tc-logo.svg" alt="TC Veículos" />
       </Link>
       {n ? (
         <button onClick={() => toggleSave(n.id)} aria-pressed={saved.includes(n.id)}>
-          {saved.includes(n.id) ? "Salvo na sua lista" : "Salvar veículo"}
+          <Heart size={17} aria-hidden="true" />
+          <span>
+            {saved.includes(n.id) ? "Salvo" : "Salvar"}
+            <span className="tc-so-pc">{saved.includes(n.id) ? " na sua lista" : " veículo"}</span>
+          </span>
         </button>
       ) : (
         <span />
@@ -301,7 +308,7 @@ export default function Carro({ id, estoque, saved, toggleSave }) {
     ["Tem laudo, histórico e garantia?", "Peça à equipe o laudo, o histórico de revisões e as condições de garantia deste veículo antes de decidir.", "Pode me enviar o laudo, as revisões e as condições de garantia?", "Solicitar informações"],
   ];
   const similares = parecidos(n, estoque.cars);
-  const secoes = ["Fotos", "Ficha técnica", "Equipamentos", "Financiamento", "Compra e visita", ...(similares.length ? ["Parecidos"] : [])];
+  const secoes = ["Fotos", "Ficha técnica", "Equipamentos", "Financiamento", "Compra e visita"];
   const irSecao = (s) => {
     setSecao(s);
     scroll.current?.querySelector(`[data-section="${s}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -415,7 +422,7 @@ export default function Carro({ id, estoque, saved, toggleSave }) {
                 Agendar visita
               </a>
               <div className="tc-purchase-dealer">
-                <strong>TC Veículos</strong>
+                <img className="tc-purchase-dealer-logo" src="/assets/tc-logo.svg" alt="TC Veículos" />
                 <a href={MAPS} target="_blank" rel="noreferrer">
                   <i className="tc-contact-icon"><MapPin size={17} /></i>
                   <span><small>Endereço</small>Av. Brasil, 1313 · Colatto, Xanxerê</span>

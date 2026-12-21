@@ -3595,6 +3595,8 @@ button.tc-source-link {
     border: 1px solid var(--tc-border);
     border-radius: 12px;
     text-align: center;
+    /* faixa em degradê da marca no lado esquerdo do quadro */
+    background: linear-gradient(180deg, var(--tc-orange), oklch(77% 0.18 60) 52%, var(--tc-yellow)) left / 4px 100% no-repeat;
   }
   .tc-product-facts dt {
     font-size: 12px;
@@ -3637,5 +3639,115 @@ button.tc-source-link {
     justify-content: center;
     font-size: 14px;
     min-height: 52px;
+  }
+}
+/* Celular: secoes do carro em botoes de 3 colunas, sem arrastar pro lado */
+@media (max-width: 700px) {
+  .tc-product-nav {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    overflow: visible;
+    padding: 0 0 16px;
+    margin-bottom: 18px;
+  }
+  .tc-product-nav button {
+    padding: 11px 4px;
+    font-size: 13px;
+    white-space: normal;
+    line-height: 1.2;
+    border: 1px solid var(--tc-border);
+    border-radius: 999px;
+  }
+  .tc-product-nav button[aria-current] {
+    border-image: none !important;
+    border-color: transparent;
+    background: var(--tc-gradient);
+    color: #fff;
+  }
+}
+/* Bloco sem lista de equipamentos: botao com respiro antes da descricao */
+.tc-missing-equipment {
+  margin-bottom: 26px;
+}
+@media (max-width: 700px) {
+  .tc-missing-equipment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .tc-missing-equipment a {
+    margin-top: 14px;
+  }
+}
+/* Celular: respostas do "Antes de decidir" e resultado do simulador centralizados */
+@media (max-width: 700px) {
+  .tc-purchase-questions details > p {
+    text-align: center;
+  }
+  .tc-purchase-questions details > a,
+  .finance-result > a {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .finance-result {
+    text-align: center;
+  }
+}
+/* Celular: valor do veiculo no bloco de compra centralizado */
+@media (max-width: 700px) {
+  .tc-purchase-inner > :is(.tc-price-label, .tc-purchase-price, .tc-purchase-version, .tc-purchase-reserved) {
+    display: block;
+    align-self: center;
+    text-align: center;
+  }
+}
+/* Logo da TC no lugar do nome, no bloco de compra */
+.tc-purchase-dealer-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  margin: 4px auto 14px;
+}
+@media (max-width: 700px) {
+  .tc-financing > small {
+    display: block;
+    text-align: center;
+  }
+}
+/* Cabecalho da pagina do carro: icones no voltar e no salvar; no celular logo no centro e mesma fonte dos dois lados */
+.tc-product-header .tc-back,
+.tc-product-header > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .tc-so-pc {
+    display: none;
+  }
+  .tc-product-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    height: 68px;
+  }
+  .tc-product-header .tc-back {
+    justify-self: start;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .tc-product-header img {
+    width: 118px;
+    height: 38px;
+  }
+  .tc-product-header > button {
+    justify-self: end;
+    min-height: 42px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 700;
   }
 }
