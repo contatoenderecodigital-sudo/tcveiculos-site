@@ -3661,7 +3661,7 @@ button.tc-source-link {
     border-radius: 999px;
   }
   .tc-product-nav button[aria-current] {
-    border-image: none !important;
+    border-image-source: none;
     border-color: transparent;
     background: var(--tc-gradient);
     color: #fff;
@@ -3749,5 +3749,13 @@ button.tc-source-link {
     padding: 10px 16px;
     font-size: 15px;
     font-weight: 700;
+  }
+}
+/* Celular: descricao do carro e texto do simulador centralizados */
+@media (max-width: 700px) {
+  .tc-car-description,
+  .tc-financing > p,
+  .finance-hint {
+    text-align: center;
   }
 }
